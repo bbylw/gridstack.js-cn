@@ -1,18 +1,18 @@
-import { lazy, Suspense } from 'react'
-import { Advanced } from './components/Advanced'
-import { Closing } from './components/Closing'
-import { Features } from './components/Features'
-import { Footer } from './components/Footer'
-import { Frameworks } from './components/Frameworks'
-import { Hero } from './components/Hero'
-import { Install } from './components/Install'
-import { Navbar } from './components/Navbar'
-import { Section, SectionHeading } from './components/Section'
-import { Usage } from './components/Usage'
+import { lazy, Suspense } from "react";
+import { Advanced } from "./components/Advanced";
+import { Closing } from "./components/Closing";
+import { Features } from "./components/Features";
+import { Footer } from "./components/Footer";
+import { Frameworks } from "./components/Frameworks";
+import { Hero } from "./components/Hero";
+import { Install } from "./components/Install";
+import { Navbar } from "./components/Navbar";
+import { Section, SectionHeading } from "./components/Section";
+import { Usage } from "./components/Usage";
 
 const Playground = lazy(() =>
-  import('./components/Playground').then((m) => ({ default: m.Playground })),
-)
+  import("./components/Playground").then((m) => ({ default: m.Playground })),
+);
 
 function PlaygroundSkeleton() {
   return (
@@ -31,7 +31,7 @@ function PlaygroundSkeleton() {
         </div>
       </div>
     </Section>
-  )
+  );
 }
 
 export default function App() {
@@ -58,5 +58,5 @@ export default function App() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }

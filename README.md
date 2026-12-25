@@ -54,7 +54,7 @@
   - [迁移到 v13](#migrating-to-v13)
   - [迁移到 v14](#migrating-to-v14)
 - [jQuery 应用](#jquery-application)
-- [更新日志](#changes)
+- [版本变更](#changes)
 - [使用趋势](#usage-trend)
 - [开发团队](#the-team)
 
@@ -595,9 +595,9 @@ import 'gridstack/dist/jq/gridstack-dd-jqueryui';
 
 至于事件，对于使用 jquery-ui 的版本，你仍可以使用 `$(".grid-stack").on(...)` 来处理我们不支持的事情。
 
-<h1 id="changes">更新日志</h1>
+<h1 id="changes">版本变更</h1>
 
-在此查看我们的更新日志 [here](https://github.com/gridstack/gridstack.js/tree/master/doc/CHANGES.md)。
+在[这里](https://github.com/gridstack/gridstack.js/tree/master/doc/CHANGES.md)查看版本变更。
 
 <h1 id="usage-trend">使用趋势</h1>
 

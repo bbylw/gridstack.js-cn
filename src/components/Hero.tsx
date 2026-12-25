@@ -1,29 +1,28 @@
-import { motion, useReducedMotion } from 'motion/react'
-import { memo } from 'react'
+import { motion, useReducedMotion } from "motion/react";
+import { memo } from "react";
 
 const KEYWORDS = [
-  '纯 TypeScript',
-  '零外部依赖',
-  '12 列网格',
-  '响应式断点',
-  '移动端触摸',
-  '嵌套子网格',
-  '原生打印',
-  'React · Vue · Angular',
-]
+  "纯 TypeScript",
+  "零外部依赖",
+  "12 列网格",
+  "响应式断点",
+  "移动端触摸",
+  "嵌套子网格",
+  "原生打印",
+  "列表流布局",
+  "填满高度",
+  "React · Vue · Angular",
+];
 
 export function Hero() {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotion();
 
   return (
     <section
       id="top"
       className="grain relative isolate overflow-hidden bg-ink pt-28 pb-0 text-paper"
     >
-      <div
-        aria-hidden="true"
-        className="bg-blueprint-dark absolute inset-0 opacity-70"
-      />
+      <div aria-hidden="true" className="bg-blueprint-dark absolute inset-0 opacity-70" />
       <div
         aria-hidden="true"
         className="absolute -top-40 -right-32 size-130 rounded-full bg-accent/20 blur-[130px]"
@@ -45,18 +44,19 @@ export function Hero() {
             <span className="relative flex size-1.5">
               <span className="animate-pulse-dot absolute inline-flex size-1.5 rounded-full bg-green" />
             </span>
-            纯 TypeScript · 无外部依赖 · 当前 v14
+            纯 TypeScript · 无外部依赖 · 当前 v14.1.1
           </motion.div>
 
           <motion.h1
             initial={reduce ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[2.6rem] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[4.1rem]"
+            className="text-[clamp(2rem,9.5vw,2.6rem)] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[clamp(3.25rem,4.4vw,3.8rem)]"
           >
             拖拽、多列、响应式
             <br />
             <span className="text-accent">仪表盘布局</span>
+            <br />
             从未如此简单
           </motion.h1>
 
@@ -64,10 +64,19 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-[56ch] text-base leading-relaxed text-mid sm:text-lg"
+            className="mt-6 max-w-[56ch] text-base leading-relaxed text-pretty text-mid sm:text-lg"
           >
             移动端友好的现代网格布局库：用最少的代码搭建可拖拽、可缩放、多列、响应式的仪表盘。灵感来自已停止维护的
             gridster，倾注热爱打造。
+          </motion.p>
+
+          <motion.p
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mt-3 font-mono text-[11px] tracking-wide text-mid"
+          >
+            14.1.1 · 列表流 / 填满高度 / 把手级拖放 / 边缘自动滚动
           </motion.p>
 
           <motion.div
@@ -81,9 +90,6 @@ export function Hero() {
               className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:bg-accent/90 active:scale-[0.97]"
             >
               开始安装使用
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
             </a>
             <a
               href="https://gridstackjs.com/demo/"
@@ -102,17 +108,13 @@ export function Hero() {
             className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6"
           >
             {[
-              { k: '0', v: '外部依赖' },
-              { k: '12', v: '默认列数' },
-              { k: '3', v: '内置框架封装' },
+              { k: "0", v: "外部依赖" },
+              { k: "12", v: "默认列数" },
+              { k: "3", v: "内置框架封装" },
             ].map((s) => (
               <div key={s.v}>
-                <dt className="font-display text-3xl font-semibold text-paper">
-                  {s.k}
-                </dt>
-                <dd className="mt-1 font-mono text-[11px] tracking-wide text-mid">
-                  {s.v}
-                </dd>
+                <dt className="font-display text-3xl font-semibold text-paper">{s.k}</dt>
+                <dd className="mt-1 font-mono text-[11px] tracking-wide text-mid">{s.v}</dd>
               </div>
             ))}
           </motion.dl>
@@ -127,12 +129,8 @@ export function Hero() {
         >
           <MockDashboard />
           <div className="absolute -bottom-4 -left-4 hidden rounded-xl border border-white/12 bg-ink-soft/90 px-4 py-3 backdrop-blur-md sm:block">
-            <p className="font-mono text-[10px] tracking-widest text-mid">
-              GRIDSTACK.INIT()
-            </p>
-            <p className="mt-0.5 font-mono text-xs text-green">
-              ✓ 12 列 · 就绪
-            </p>
+            <p className="font-mono text-[10px] tracking-widest text-mid">GRIDSTACK.INIT()</p>
+            <p className="mt-0.5 font-mono text-xs text-green">✓ 12 列 · 就绪</p>
           </div>
         </motion.div>
       </div>
@@ -143,10 +141,7 @@ export function Hero() {
           {/* the trailing `pr-10` on each item (rather than a gap on the
               track) makes the two copies exactly equal in width, so the
               -50% marquee loop is seamless. */}
-          <div
-            aria-hidden="true"
-            className="animate-marquee flex shrink-0 items-center"
-          >
+          <div aria-hidden="true" className="animate-marquee flex shrink-0 items-center">
             {[...KEYWORDS, ...KEYWORDS].map((k, i) => (
               <span
                 key={`${k}-${i}`}
@@ -160,7 +155,7 @@ export function Hero() {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 /** A non-interactive, CSS-animated impression of a gridstack dashboard. */
@@ -174,9 +169,7 @@ const MockDashboard = memo(function MockDashboard() {
         <span className="ml-2 font-mono text-[10px] tracking-wide text-mid">
           dashboard.grid-stack
         </span>
-        <span className="ml-auto font-mono text-[10px] text-mid/70">
-          column: 12
-        </span>
+        <span className="ml-auto font-mono text-[10px] text-mid/70">column: 12</span>
       </div>
 
       {/* 12-col blueprint underlay */}
@@ -188,20 +181,14 @@ const MockDashboard = memo(function MockDashboard() {
         <div className="relative grid grid-cols-6 gap-2.5">
           {/* KPI */}
           <div className="animate-drift-a col-span-2 rounded-lg border border-white/10 bg-ink/70 p-3">
-            <p className="font-mono text-[9px] tracking-widest text-mid">
-              REVENUE
-            </p>
-            <p className="mt-1 font-display text-xl font-semibold text-paper">
-              ¥48.2k
-            </p>
+            <p className="font-mono text-[9px] tracking-widest text-mid">REVENUE</p>
+            <p className="mt-1 font-display text-xl font-semibold text-paper">¥48.2k</p>
             <p className="font-mono text-[10px] text-green">▲ 12.4%</p>
           </div>
 
           {/* chart */}
           <div className="col-span-4 rounded-lg border border-white/10 bg-ink/70 p-3">
-            <p className="font-mono text-[9px] tracking-widest text-mid">
-              TRAFFIC
-            </p>
+            <p className="font-mono text-[9px] tracking-widest text-mid">TRAFFIC</p>
             <div className="mt-2 flex h-12 items-end gap-1">
               {[40, 65, 48, 82, 58, 95, 70, 88, 54, 76, 62, 90].map((h, i) => (
                 <span
@@ -209,9 +196,7 @@ const MockDashboard = memo(function MockDashboard() {
                   className="flex-1 origin-bottom rounded-t-xs bg-linear-to-t from-accent/40 to-accent"
                   style={{
                     height: `${h}%`,
-                    animation: `bar-rise 0.8s cubic-bezier(0.16,1,0.3,1) ${
-                      i * 60
-                    }ms both`,
+                    animation: `bar-rise 0.8s cubic-bezier(0.16,1,0.3,1) ${i * 60}ms both`,
                   }}
                 />
               ))}
@@ -222,20 +207,16 @@ const MockDashboard = memo(function MockDashboard() {
           <div className="animate-drift-b col-span-3 rounded-lg border border-accent/30 bg-ink/70 p-3">
             <div className="flex items-center gap-2">
               <span className="animate-pulse-dot size-1.5 rounded-full bg-green" />
-              <p className="font-mono text-[9px] tracking-widest text-mid">
-                LIVE NODES
-              </p>
+              <p className="font-mono text-[9px] tracking-widest text-mid">LIVE NODES</p>
             </div>
             <ul className="mt-2 space-y-1.5">
-              {['api-gateway', 'worker-01', 'cache'].map((n, i) => (
+              {["api-gateway", "worker-01", "cache"].map((n, i) => (
                 <li
                   key={n}
                   className="flex items-center justify-between font-mono text-[10px] text-mid"
                 >
                   <span className="text-paper/80">{n}</span>
-                  <span className="text-green/80">
-                    {['12ms', '8ms', '3ms'][i]}
-                  </span>
+                  <span className="text-green/80">{["12ms", "8ms", "3ms"][i]}</span>
                 </li>
               ))}
             </ul>
@@ -243,12 +224,10 @@ const MockDashboard = memo(function MockDashboard() {
 
           {/* terminal */}
           <div className="col-span-3 rounded-lg border border-white/10 bg-ink/70 p-3">
-            <p className="font-mono text-[9px] tracking-widest text-mid">
-              CONSOLE
-            </p>
+            <p className="font-mono text-[9px] tracking-widest text-mid">CONSOLE</p>
             <pre className="mt-1.5 overflow-hidden font-mono text-[10px] leading-relaxed text-blue/90">
               <span className="text-mid">$</span> grid.load(data)
-              {'\n'}
+              {"\n"}
               <span className="text-green">✓ saved</span>
             </pre>
           </div>
@@ -256,12 +235,8 @@ const MockDashboard = memo(function MockDashboard() {
           {/* mini grid preview */}
           <div className="col-span-6 rounded-lg border border-white/10 bg-ink/70 p-3">
             <div className="flex items-center gap-2">
-              <p className="font-mono text-[9px] tracking-widest text-mid">
-                SERIALIZED
-              </p>
-              <span className="ml-auto font-mono text-[9px] text-accent">
-                [{"{x, y, w, h}"}]
-              </span>
+              <p className="font-mono text-[9px] tracking-widest text-mid">SERIALIZED</p>
+              <span className="ml-auto font-mono text-[9px] text-accent">[{"{x, y, w, h}"}]</span>
             </div>
             <div className="mt-2 grid grid-cols-12 gap-1">
               {Array.from({ length: 12 }).map((_, i) => (
@@ -295,5 +270,5 @@ const MockDashboard = memo(function MockDashboard() {
         </div>
       </div>
     </div>
-  )
-})
+  );
+});

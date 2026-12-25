@@ -1,26 +1,26 @@
-import type { CodeLang } from '../lib/shiki'
+import type { CodeLang } from "../lib/shiki";
 
 export interface Snippet {
-  lang: CodeLang
-  code: string
-  filename?: string
+  lang: CodeLang;
+  code: string;
+  filename?: string;
 }
 
 export const snippets = {
   importEsm: {
-    lang: 'ts',
+    lang: "ts",
     code: `import 'gridstack/dist/gridstack.min.css';
 import { GridStack } from 'gridstack';`,
   },
 
   importHtml: {
-    lang: 'html',
+    lang: "html",
     code: `<link href="node_modules/gridstack/dist/gridstack.min.css" rel="stylesheet"/>
 <script src="node_modules/gridstack/dist/gridstack-all.js"></script>`,
   },
 
   importLegacy: {
-    lang: 'html',
+    lang: "html",
     code: `<!-- 旧浏览器：es5 + polyfill（体积更大） -->
 <link href="node_modules/gridstack/dist/gridstack.min.css" rel="stylesheet"/>
 <script src="node_modules/gridstack/dist/es5/gridstack-poly.js"></script>
@@ -28,7 +28,7 @@ import { GridStack } from 'gridstack';`,
   },
 
   usageDynamic: {
-    lang: 'js',
+    lang: "js",
     code: `// ...在你的 HTML 中
 <div class="grid-stack"></div>
 
@@ -38,7 +38,7 @@ grid.addWidget({w: 2, content: 'item 1'});`,
   },
 
   usageList: {
-    lang: 'js',
+    lang: "js",
     code: `// 使用序列化数据，而不是 .addWidget()
 const serializedData = [
   {x: 0, y: 0, w: 2, h: 2},
@@ -50,7 +50,7 @@ grid.load(serializedData);`,
   },
 
   usageDom: {
-    lang: 'html',
+    lang: "html",
     code: `<div class="grid-stack">
   <div class="grid-stack-item">
     <div class="grid-stack-item-content">Item 1</div>
@@ -66,7 +66,7 @@ grid.load(serializedData);`,
   },
 
   extendLibrary: {
-    lang: 'js',
+    lang: "js",
     code: `// 用我们自己的自定义方法扩展 gridstack
 GridStack.prototype.printCount = function() {
   console.log('grid has ' + this.engine.nodes.length + ' items');
@@ -79,7 +79,7 @@ grid.printCount();`,
   },
 
   extendEngine: {
-    lang: 'ts',
+    lang: "ts",
     code: `import { GridStack, GridStackEngine, GridStackNode, GridStackMoveOpts } from 'gridstack';
 
 class CustomEngine extends GridStackEngine {
@@ -97,12 +97,12 @@ GridStack.registerEngine(CustomEngine); // 全局设置我们的自定义类`,
   },
 
   columnsInit: {
-    lang: 'js',
+    lang: "js",
     code: `GridStack.init({ column: N });`,
   },
 
   columnsCss: {
-    lang: 'css',
+    lang: "css",
     code: `.gs-4 > .grid-stack-item[gs-x="1"]  { left: 25% }
 .gs-4 > .grid-stack-item[gs-x="2"]  { left: 50% }
 .gs-4 > .grid-stack-item[gs-x="3"]  { left: 75% }
@@ -114,7 +114,7 @@ GridStack.registerEngine(CustomEngine); // 全局设置我们的自定义类`,
   },
 
   columnsScss: {
-    lang: 'scss',
+    lang: "scss",
     code: `$columns: 20;
 @function fixed($float) {
   @return round($float * 1000) / 1000; // 合计 2+3 位数字即为 %
@@ -131,7 +131,7 @@ GridStack.registerEngine(CustomEngine); // 全局设置我们的自定义类`,
   },
 
   columnsGulp: {
-    lang: 'js',
+    lang: "js",
     code: `gulp.src('node_modules/gridstack/dist/src/gridstack-extra.scss')
         .pipe(replace('$start: 2 !default;','$start: 30;'))
         .pipe(replace('$end: 11 !default;','$end: 30;'))
@@ -141,7 +141,7 @@ GridStack.registerEngine(CustomEngine); // 全局设置我们的自定义类`,
   },
 
   overrideOptions: {
-    lang: 'js',
+    lang: "js",
     code: `GridStack.init({
   resizable: {
     handles: 'e,se,s,sw,w'
@@ -150,10 +150,10 @@ GridStack.registerEngine(CustomEngine); // 全局设置我们的自定义类`,
   },
 
   touch: {
-    lang: 'js',
+    lang: "js",
     code: `let options = {
   alwaysShowResizeHandle: 'mobile' // 在移动设备上为 true
 };
 GridStack.init(options);`,
   },
-} satisfies Record<string, Snippet>
+} satisfies Record<string, Snippet>;

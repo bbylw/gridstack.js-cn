@@ -1,68 +1,68 @@
-import { useEffect, useRef, useState } from 'react'
-import { highlight, type CodeLang } from '../lib/shiki'
+import { useEffect, useRef, useState } from "react";
+import { highlight, type CodeLang } from "../lib/shiki";
 
 const LANG_LABEL: Record<CodeLang, string> = {
-  js: 'JavaScript',
-  ts: 'TypeScript',
-  tsx: 'TSX',
-  jsx: 'JSX',
-  html: 'HTML',
-  css: 'CSS',
-  scss: 'SCSS',
-  bash: 'Shell',
-  json: 'JSON',
-  diff: 'Diff',
-}
+  js: "JavaScript",
+  ts: "TypeScript",
+  tsx: "TSX",
+  jsx: "JSX",
+  html: "HTML",
+  css: "CSS",
+  scss: "SCSS",
+  bash: "Shell",
+  json: "JSON",
+  diff: "Diff",
+};
 
 interface CodeBlockProps {
-  code: string
-  lang: CodeLang
-  filename?: string
+  code: string;
+  lang: CodeLang;
+  filename?: string;
 }
 
 export function CodeBlock({ code, lang, filename }: CodeBlockProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [html, setHtml] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
+  const ref = useRef<HTMLDivElement>(null);
+  const [html, setHtml] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   // Fetch the (heavy) highlighter only once this block is near the viewport.
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    let cancelled = false
-    let started = false
+    const el = ref.current;
+    if (!el) return;
+    let cancelled = false;
+    let started = false;
 
     const run = async () => {
-      started = true
-      const result = await highlight(code.trimEnd(), lang)
-      if (!cancelled && result) setHtml(result)
-    }
+      started = true;
+      const result = await highlight(code.trimEnd(), lang);
+      if (!cancelled && result) setHtml(result);
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting) && !started) {
-          void run()
-          observer.disconnect()
+          void run();
+          observer.disconnect();
         }
       },
-      { rootMargin: '200px' },
-    )
-    observer.observe(el)
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
     return () => {
-      cancelled = true
-      observer.disconnect()
-    }
-  }, [code, lang])
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [code, lang]);
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code.trimEnd())
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1600)
+      await navigator.clipboard.writeText(code.trimEnd());
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
     } catch {
       /* clipboard unavailable — no-op */
     }
-  }
+  };
 
   return (
     <figure
@@ -83,7 +83,7 @@ export function CodeBlock({ code, lang, filename }: CodeBlockProps) {
           onClick={copy}
           className="ml-auto rounded-md border border-ink-line px-2.5 py-1 font-mono text-[11px] text-mid transition-colors duration-200 hover:border-mid hover:text-paper active:scale-[0.96]"
         >
-          {copied ? '已复制 ✓' : '复制'}
+          {copied ? "已复制 ✓" : "复制"}
         </button>
       </figcaption>
 
@@ -100,5 +100,5 @@ export function CodeBlock({ code, lang, filename }: CodeBlockProps) {
         )}
       </div>
     </figure>
-  )
+  );
 }
